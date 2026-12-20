@@ -1,0 +1,45 @@
+[project]
+name = "vellum-engine"
+version = "1.0.0"
+description = "Local high-performance PDF rendering, inline editing, OCR, annotation, conversion, and true PII redaction engine for Vellum PDF."
+readme = "../README.md"
+license = { text = "MIT" }
+authors = [{ name = "Elias Abi Adal" }]
+keywords = ["pdf", "pymupdf", "pii-redaction", "ocr", "spacy", "fastapi"]
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf>=1.25.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.10.0",
+    "pillow>=11.0.0",
+    "python-multipart>=0.0.18",
+    "spacy>=3.8.0",
+    "rapidocr-onnxruntime>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "httpx>=0.27.0",
+    "ruff>=0.9.0",
+    "pyinstaller>=6.11.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/eliasdon/vellum-pdf"
+Repository = "https://github.com/eliasdon/vellum-pdf"
+Issues = "https://github.com/eliasdon/vellum-pdf/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 105
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008"]

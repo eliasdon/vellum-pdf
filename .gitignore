@@ -1,0 +1,39 @@
+# Dependencies & virtual environments
+node_modules/
+engine/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build outputs
+dist/
+dist-electron/
+release/
+build/
+!apps/desktop/build/
+!apps/desktop/build/icon.ico
+*.spec
+apps/desktop/dist/
+apps/desktop/dist-electron/
+apps/desktop/release/
+engine/dist/
+engine/build/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local env & user data
+.env
+.env.local
+*.local
+.vellum-temp/

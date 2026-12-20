@@ -1,0 +1,41 @@
+appId: com.vellumpdf.desktop
+productName: Vellum PDF
+copyright: Copyright © 2026 Vellum PDF
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - public/**/*
+extraResources:
+  - from: ../../engine/dist/vellum-engine
+    to: engine
+    filter:
+      - '**/*'
+fileAssociations:
+  - ext: pdf
+    name: PDF Document
+    description: Portable Document Format
+    role: Editor
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  artifactName: "${productName}-Setup-${version}.${ext}"
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  shortcutName: Vellum PDF
+portable:
+  artifactName: "${productName}-Portable-${version}.${ext}"

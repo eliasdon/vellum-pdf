@@ -1,0 +1,49 @@
+name: Vellum PDF CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  engine:
+    name: Python PDF Engine (pytest + ruff)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engine dependencies & offline NER model
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r engine/requirements.txt
+          python -m spacy download en_core_web_sm
+      - name: Lint engine with ruff
+        run: ruff check engine/vellum_engine engine/tests
+      - name: Run engine pytest suite
+        run: pytest engine/tests -v
+
+  desktop:
+    name: Electron + React Desktop (tsc + vitest + build)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: apps/desktop/package-lock.json
+      - name: Install desktop dependencies
+        working-directory: apps/desktop
+        run: npm ci
+      - name: TypeScript typecheck
+        working-directory: apps/desktop
+        run: npm run typecheck
+      - name: Unit tests
+        working-directory: apps/desktop
+        run: npm run test
+      - name: Production Electron & Vite build
+        working-directory: apps/desktop
+        run: npm run build

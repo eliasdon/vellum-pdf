@@ -1,0 +1,38 @@
+{
+  "name": "vellum-pdf-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Elias Abi Adal",
+  "description": "Vellum PDF — Modern offline-first Windows desktop PDF studio with true one-click PII redaction, offline OCR, inline editing, annotations, signing, and document assembly.",
+  "homepage": "https://github.com/eliasdon/vellum-pdf#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eliasdon/vellum-pdf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eliasdon/vellum-pdf/issues"
+  },
+  "keywords": [
+    "pdf",
+    "pdf-editor",
+    "pii-redaction",
+    "ocr",
+    "electron",
+    "pymupdf",
+    "windows",
+    "offline"
+  ],
+  "scripts": {
+    "dev": "npm --prefix apps/desktop run dev",
+    "dev:ui": "npm --prefix apps/desktop run dev:vite",
+    "build": "npm --prefix apps/desktop run build",
+    "build:win": "npm --prefix apps/desktop run build:win",
+    "typecheck": "npm --prefix apps/desktop run typecheck",
+    "test:ui": "npm --prefix apps/desktop run test",
+    "test:e2e": "npm --prefix apps/desktop run test:e2e",
+    "test:engine": "engine\\.venv\\Scripts\\python.exe -m pytest engine/tests -v",
+    "lint:engine": "engine\\.venv\\Scripts\\python.exe -m ruff check engine/vellum_engine engine/tests",
+    "test": "npm run test:engine && npm run test:ui && npm run typecheck"
+  }
+}

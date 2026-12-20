@@ -1,0 +1,295 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  .selectable-text {
+    user-select: text;
+  }
+}
+
+/* Native PDF text selection overlay: keep DOM glyphs invisible even when selected so
+   highlighting never paints white ghost text over the crisp PDF raster */
+.pdf-text-span {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  caret-color: transparent;
+}
+
+.pdf-text-span::selection {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-color: rgba(59, 130, 246, 0.30) !important;
+}
+
+.titlebar-drag {
+  -webkit-app-region: drag;
+}
+
+.titlebar-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Precision desktop scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.36);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.56);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.pdf-page-shadow {
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.38),
+    0 2px 8px rgba(0, 0, 0, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* ============================================================================
+   Crisp Windows-Native Light Studio Theme
+   Covers all surfaces, borders, text tokens, hover/active states, inputs,
+   dropdowns, modals, context menus, and Windows titlebar caption controls.
+   ============================================================================ */
+
+html.light body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Chrome / Titlebar / Sidebars / Status Bar */
+html.light .bg-zinc-950,
+html.light .bg-zinc-950\/95,
+html.light .bg-zinc-950\/90,
+html.light .bg-zinc-950\/70,
+html.light .bg-zinc-950\/60 {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* Elevated Surfaces: Toolbars, Modals, Dropdown Portals, Context Menu, Cards */
+html.light .bg-zinc-900,
+html.light .bg-zinc-900\/95,
+html.light .bg-zinc-900\/90,
+html.light .bg-zinc-900\/80,
+html.light .bg-zinc-900\/75,
+html.light .bg-zinc-900\/60,
+html.light .bg-zinc-900\/55,
+html.light .bg-zinc-900\/50,
+html.light .bg-zinc-900\/45 {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Inputs, Textareas, Selects inside Light Mode get crisp white fields */
+html.light input.bg-zinc-950,
+html.light textarea.bg-zinc-950,
+html.light select.bg-zinc-950,
+html.light input.bg-zinc-900,
+html.light textarea.bg-zinc-900,
+html.light select.bg-zinc-900 {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Secondary Buttons, Active Tabs, Kbd Badges, Subtle Pills */
+html.light .bg-zinc-800,
+html.light .bg-zinc-800\/95,
+html.light .bg-zinc-800\/90,
+html.light .bg-zinc-800\/70,
+html.light .bg-zinc-700 {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* Soft Tinted Accent Surfaces */
+html.light .bg-rose-950\/35 {
+  background-color: #fff1f2 !important;
+}
+
+html.light .from-rose-950\/60 {
+  background-image: linear-gradient(to bottom right, #fff1f2, #ffffff) !important;
+}
+
+html.light .bg-sky-950\/35 {
+  background-color: #f0f9ff !important;
+}
+
+html.light .bg-indigo-950\/75,
+html.light .bg-indigo-950\/80 {
+  background-color: rgba(238, 242, 255, 0.92) !important;
+}
+
+html.light .bg-rose-800 {
+  background-color: #ffe4e6 !important;
+  color: #be123c !important;
+}
+
+/* Crisp Light Borders & Dividers */
+html.light .border-zinc-800,
+html.light .border-zinc-800\/80,
+html.light .border-zinc-800\/70,
+html.light .border-zinc-700,
+html.light .border-zinc-700\/90,
+html.light .border-zinc-700\/80 {
+  border-color: #cbd5e1 !important;
+}
+
+html.light .divide-zinc-800\/60 > :not(:first-child) {
+  border-color: #e2e8f0 !important;
+}
+
+/* Hover Backgrounds: NEVER turn dark/black on hover in Light Mode! */
+html.light .hover\:bg-zinc-900:hover,
+html.light .hover\:bg-zinc-800:hover,
+html.light .hover\:bg-zinc-800\/90:hover,
+html.light .hover\:bg-zinc-800\/70:hover,
+html.light .hover\:bg-zinc-800\/60:hover {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .hover\:bg-zinc-700:hover {
+  background-color: #cbd5e1 !important;
+}
+
+html.light .hover\:bg-rose-900\/70:hover {
+  background-color: #ffe4e6 !important;
+}
+
+html.light .hover\:border-zinc-700:hover,
+html.light .hover\:border-zinc-600:hover {
+  border-color: #94a3b8 !important;
+}
+
+/* Text & Icon Contrast in Light Mode (preserving crisp white on solid accent buttons!) */
+html.light .text-white:not(.bg-indigo-600):not(.bg-rose-600):not(.bg-rose-600\/90):not(.bg-emerald-600):not(.bg-sky-600):not(.bg-amber-600):not(.bg-gradient-to-br) {
+  color: #0f172a !important;
+}
+
+html.light .bg-gradient-to-br .text-white,
+html.light .bg-indigo-600,
+html.light .bg-rose-600,
+html.light .bg-rose-600\/90,
+html.light .bg-emerald-600,
+html.light .bg-sky-600,
+html.light .bg-amber-600 {
+  color: #ffffff !important;
+}
+
+html.light .text-zinc-100,
+html.light .text-zinc-200 {
+  color: #0f172a !important;
+}
+
+html.light .text-zinc-300 {
+  color: #334155 !important;
+}
+
+html.light .text-zinc-400,
+html.light .text-zinc-500 {
+  color: #64748b !important;
+}
+
+html.light .text-rose-200,
+html.light .text-rose-300 {
+  color: #be123c !important;
+}
+
+html.light .text-indigo-200,
+html.light .text-indigo-300 {
+  color: #4338ca !important;
+}
+
+html.light .text-sky-300,
+html.light .text-sky-400 {
+  color: #0369a1 !important;
+}
+
+html.light .text-amber-200,
+html.light .text-amber-100 {
+  color: #92400e !important;
+}
+
+/* Hover Text Contrast: keep dark ink on light hover pills; keep white ink on solid red/indigo hover! */
+html.light .hover\:text-white:not(.hover\:bg-rose-600):not(.hover\:bg-rose-600\/80):not(.hover\:bg-rose-600\/90):not(.hover\:bg-indigo-600):not(.hover\:bg-indigo-600\/90):hover,
+html.light .hover\:text-zinc-200:hover,
+html.light .hover\:text-zinc-300:hover {
+  color: #0f172a !important;
+}
+
+html.light .hover\:text-rose-100:hover {
+  color: #9f1239 !important;
+}
+
+html.light .hover\:bg-indigo-600:hover,
+html.light .hover\:bg-rose-600:hover,
+html.light .hover\:bg-rose-600\/80:hover,
+html.light .hover\:bg-rose-600\/90:hover {
+  color: #ffffff !important;
+}
+
+/* Viewport Desk, Welcome Screen, Shadows & Scrollbars */
+html.light main {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .pdf-page-shadow {
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.14),
+    0 2px 6px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+html.light .from-\[\#0f1117\] {
+  background-image: linear-gradient(to bottom, #f8fafc, #f1f5f9, #e2e8f0) !important;
+}
+
+html.light .shadow-2xl {
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.16),
+    0 4px 12px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.55);
+}

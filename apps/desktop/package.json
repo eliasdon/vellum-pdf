@@ -1,0 +1,49 @@
+{
+  "name": "vellum-pdf-desktop",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Elias Abi Adal",
+  "private": true,
+  "description": "Vellum PDF Desktop Application (Windows)",
+  "homepage": "https://github.com/eliasdon/vellum-pdf#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eliasdon/vellum-pdf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eliasdon/vellum-pdf/issues"
+  },
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev:vite": "vite",
+    "build:electron": "node scripts/build-electron.mjs",
+    "dev": "node scripts/dev-runner.mjs",
+    "build": "npm run build:electron && vite build",
+    "build:win": "npm run build && electron-builder --win",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node e2e/run-electron-e2e.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.2",
+    "jsdom": "^26.1.0",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "vitest": "^3.1.2"
+  }
+}
